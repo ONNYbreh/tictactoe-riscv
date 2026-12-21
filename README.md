@@ -2,7 +2,7 @@
 
 A two-player Tic-Tac-Toe game in RV32I assembly for the [Ripes](https://github.com/mortbopet/Ripes) simulator. It includes the original baseline and a version optimized to run faster and use less memory.
 
-Group course project for Computer Organization and Design (UE24EC352A) at PES University, Bengaluru.
+Course project for Computer Organization and Design (UE24EC352A) at PES University, Bengaluru.
 
 ## Files
 
