@@ -1,30 +1,12 @@
 # Tic-Tac-Toe in RISC-V Assembly
 
-A two-player Tic-Tac-Toe game in RV32I assembly for the [Ripes](https://github.com/mortbopet/Ripes) simulator. It includes the original baseline and a version optimized to run faster and use less memory.
+A two-player Tic-Tac-Toe game in RV32I assembly for the [Ripes](https://github.com/mortbopet/Ripes) simulator. It is optimized to run faster and use less memory than the original version.
 
-Course project for Computer Organization and Design (UE24EC352A) at PES University, Bengaluru. The full write-up is in the [project report](TicTacToe_Report_Public.pdf).
+## Start here
 
-## Files
+**To play the game, use [`PLAY_THIS_tictactoe.s`](PLAY_THIS_tictactoe.s).** It is the only file you need.
 
-**To play the game**
-
-| File | What it is |
-| --- | --- |
-| `tictactoe_optimized.s` | Optimized game |
-| `original_baseline.s` | Original game, before optimization |
-
-**To measure clock cycles**
-
-| File | What it is |
-| --- | --- |
-| `optimized_with_stopper.s` | Optimized game plus the stopper code |
-| `original_with_stopper.s` | Original game plus the same stopper code |
-
-The two `_with_stopper` files are only for measuring clock cycles. A normal run keeps counting cycles while it waits for the player, so these versions use switch 6 to end the program at a fixed point. With switch 6 off, they play like the normal game.
-
-## How to play
-
-1. Open `tictactoe_optimized.s` in Ripes.
+1. Open `PLAY_THIS_tictactoe.s` in Ripes.
 2. In the I/O tab, add the **Switches** peripheral with 8 switches (base address `0xf0000000`).
 3. Run the program.
 4. Set switches 0 to 3, read left to right, to a position from 1 to 9 in binary. For example, `0101` is position 5.
@@ -38,19 +20,6 @@ The two `_with_stopper` files are only for measuring clock cycles. A normal run 
 7 | 8 | 9
 ```
 
-## How to measure clock cycles
-
-Select the single-cycle processor, open a `_with_stopper` file and set the switches **before** pressing Run:
-
-| Measurement | Switch 6 | Switch 7 | Switches 0 to 3 |
-| --- | --- | --- | --- |
-| Stage 1: start to first prompt | On | Off | Any |
-| Stage 1 + one input | On | On | The position to test |
-
-The program stops by itself. Read the cycle count in Ripes, then:
-
-**Cycles for one input = (Stage 1 + one input) - Stage 1**
-
 ## Results
 
 Measured on the single-cycle processor, where CPI is 1. The valid input is position 5 and the invalid input is `0000`.
@@ -63,7 +32,7 @@ Measured on the single-cycle processor, where CPI is 1. The valid input is posit
 | Stage 1 + one invalid input | 230 | 54 | 76.5% | 4.26x |
 | **One invalid input** | **43** | **24** | **44.2%** | **1.79x** |
 
-Program size, without the stopper code:
+Program size, without the cycle-measuring code:
 
 | Size | Original | Optimized | Reduction |
 | --- | --- | --- | --- |
@@ -105,6 +74,34 @@ flowchart TD
     N -- No --> O[Print board and draw] --> Z
 ```
 
+## Extras
+
+You don't need these to play. They are in the [`extras`](extras) folder:
+
+| File | What it is |
+| --- | --- |
+| `original_game.s` | The game before it was optimized |
+| `cycle_test_optimized.s` | Optimized game, only for measuring clock cycles |
+| `cycle_test_original.s` | Original game, only for measuring clock cycles |
+| `TicTacToe_Report.pdf` | Full project report |
+
+The report calls the optimized game `tictactoe_optimized.s`. That is the same game as `PLAY_THIS_tictactoe.s`.
+
+### How to measure clock cycles
+
+A normal run keeps counting cycles while it waits for the player. The two `cycle_test` files use switch 6 to end the program at a fixed point instead.
+
+Select the single-cycle processor, open a `cycle_test` file and set the switches **before** pressing Run:
+
+| Measurement | Switch 6 | Switch 7 | Switches 0 to 3 |
+| --- | --- | --- | --- |
+| Stage 1: start to first prompt | On | Off | Any |
+| Stage 1 + one input | On | On | The position to test |
+
+The program stops by itself. Read the cycle count in Ripes, then:
+
+**Cycles for one input = (Stage 1 + one input) - Stage 1**
+
 ## Credits
 
-The baseline program was generated with ChatGPT. The optimizations were developed with the assistance of Claude (Anthropic).
+Course project for Computer Organization and Design (UE24EC352A) at PES University, Bengaluru. The baseline program was generated with ChatGPT. The optimizations were developed with the assistance of Claude (Anthropic).
